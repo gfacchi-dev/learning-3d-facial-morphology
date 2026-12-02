@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Learning 3D Facial Morphology — PHuSe Lab, University of Milan</title>
-  <meta name="description" content="Learning 3D Facial Morphology: From Sparse to Dense Representations for Explainable Phenotyping. Geometric deep learning, conditional 3D mesh generative models, synthetic faces, and accessible smartphone 3D acquisition at PHuSe Lab, University of Milan." />
-  <meta property="og:title" content="Learning 3D Facial Morphology — PHuSe Lab, University of Milan" />
-  <meta property="og:description" content="From accessible 3D facial acquisition to sparse landmark graphs, dense generative models, anatomical counterfactuals, and synthetic 3D faces." />
+  <title>Learning 3D Facial Morphology — Accessible &amp; Explainable 3D Face AI</title>
+  <meta name="description" content="How artificial intelligence can read the 3D shape of the human face to support rare-disease healthcare—using everyday smartphones, transparent visual explanations, and privacy-preserving synthetic faces." />
+  <meta property="og:title" content="Learning 3D Facial Morphology — Accessible &amp; Explainable 3D Face AI" />
+  <meta property="og:description" content="From smartphone 3D scanning to explainable AI on 3D faces: supporting rare-disease research with transparent visual maps and privacy-friendly synthetic data." />
   <meta property="og:image" content="assets/counterfactuals.png" />
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #f8fafc;
@@ -24,19 +24,17 @@
       --border-strong: #cbd5e1;
       --blue: #1d4ed8;
       --blue-soft: #eff6ff;
-      --indigo: #4338ca;
-      --indigo-soft: #eef2ff;
       --coral: #dc2626;
       --coral-soft: #fef2f2;
       --emerald: #047857;
       --emerald-soft: #ecfdf5;
       --amber: #b45309;
       --amber-soft: #fffbeb;
-      --radius: 14px;
-      --radius-sm: 9px;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 10px 26px -8px rgba(15, 23, 42, 0.08), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
-      --max-w: 1080px;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 12px 28px -8px rgba(15, 23, 42, 0.08), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
+      --max-w: 1040px;
     }
 
     * { box-sizing: border-box; }
@@ -47,14 +45,14 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       color: var(--ink);
       background: var(--bg);
-      line-height: 1.65;
+      line-height: 1.7;
       -webkit-font-smoothing: antialiased;
     }
 
     a { color: var(--blue); text-decoration: none; }
     a:hover { text-decoration: underline; }
 
-    /* Topbar */
+    /* Navigation */
     .topbar {
       position: sticky;
       top: 0;
@@ -67,7 +65,7 @@
     .topbar-inner {
       max-width: var(--max-w);
       margin: 0 auto;
-      padding: 0.78rem 1.5rem;
+      padding: 0.8rem 1.5rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -78,14 +76,14 @@
       align-items: center;
       gap: 0.6rem;
       font-weight: 750;
-      font-size: 0.95rem;
+      font-size: 0.96rem;
       color: var(--ink);
       letter-spacing: -0.015em;
     }
     .brand:hover { text-decoration: none; }
     .brand-dot {
-      width: 10px;
-      height: 10px;
+      width: 11px;
+      height: 11px;
       border-radius: 999px;
       background: linear-gradient(135deg, var(--blue), var(--coral));
       display: inline-block;
@@ -93,8 +91,8 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 1.25rem;
-      font-size: 0.87rem;
+      gap: 1.3rem;
+      font-size: 0.88rem;
       font-weight: 500;
     }
     .nav-links a { color: var(--ink-secondary); }
@@ -103,11 +101,11 @@
     /* Hero */
     .hero {
       background:
-        radial-gradient(circle at 12% 15%, rgba(29, 78, 216, 0.09), transparent 42%),
-        radial-gradient(circle at 88% 18%, rgba(220, 38, 38, 0.06), transparent 38%),
+        radial-gradient(circle at 14% 18%, rgba(29, 78, 216, 0.09), transparent 42%),
+        radial-gradient(circle at 86% 20%, rgba(220, 38, 38, 0.06), transparent 38%),
         linear-gradient(180deg, #ffffff 0%, var(--bg) 100%);
       border-bottom: 1px solid var(--border);
-      padding: 4rem 1.5rem 3.5rem;
+      padding: 4.25rem 1.5rem 3.5rem;
     }
     .hero-inner {
       max-width: var(--max-w);
@@ -119,12 +117,10 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 0.5rem;
-      margin-bottom: 1.3rem;
+      margin-bottom: 1.35rem;
     }
     .badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.3rem 0.8rem;
+      padding: 0.32rem 0.82rem;
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 600;
@@ -134,43 +130,37 @@
     .badge-neutral { background: var(--surface); color: var(--ink-secondary); border-color: var(--border); }
 
     h1 {
-      margin: 0 auto 0.7rem;
-      max-width: 860px;
-      font-size: clamp(2.1rem, 4.4vw, 3.35rem);
+      margin: 0 auto 0.9rem;
+      max-width: 820px;
+      font-size: clamp(2.15rem, 4.5vw, 3.35rem);
       line-height: 1.12;
       letter-spacing: -0.03em;
       font-weight: 800;
       color: var(--ink);
     }
-    .hero-tagline {
-      margin: 0 auto 1.2rem;
-      font-size: clamp(1.05rem, 1.8vw, 1.28rem);
-      font-weight: 600;
-      color: var(--blue);
-      letter-spacing: -0.01em;
-    }
     .hero-lead {
       margin: 0 auto 2rem;
-      max-width: 780px;
-      font-size: 1.03rem;
+      max-width: 720px;
+      font-size: 1.1rem;
       color: var(--ink-secondary);
       line-height: 1.65;
     }
+    .hero-lead strong { color: var(--ink); }
 
     .cta-row {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 0.75rem;
-      margin-bottom: 2.75rem;
+      margin-bottom: 3rem;
     }
     .btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      padding: 0.72rem 1.3rem;
+      gap: 0.45rem;
+      padding: 0.74rem 1.35rem;
       border-radius: 999px;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 600;
       transition: transform 0.14s ease, background 0.14s ease;
       border: 1px solid transparent;
@@ -178,154 +168,176 @@
     .btn:hover { transform: translateY(-1px); text-decoration: none; }
     .btn-blue { background: var(--blue); color: #ffffff; box-shadow: 0 4px 14px rgba(29, 78, 216, 0.24); }
     .btn-blue:hover { background: #1e40af; color: #ffffff; }
-    .btn-dark { background: var(--ink); color: #ffffff; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16); }
-    .btn-dark:hover { background: #1e293b; color: #ffffff; }
     .btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--border-strong); box-shadow: var(--shadow-sm); }
     .btn-secondary:hover { background: var(--surface-alt); }
-    .btn svg { width: 17px; height: 17px; flex-shrink: 0; }
 
-    /* End-to-End Chain Strip */
-    .chain-grid {
+    /* Story Strip */
+    .story-strip {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 0.85rem;
+      gap: 0.9rem;
       text-align: left;
     }
-    .chain-step {
+    .story-step {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 1.1rem 1.15rem;
+      padding: 1.15rem 1.2rem;
       box-shadow: var(--shadow-sm);
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+      display: block;
     }
-    .chain-step:hover {
+    .story-step:hover {
       border-color: #93c5fd;
+      transform: translateY(-2px);
       text-decoration: none;
     }
-    .chain-num {
-      font-size: 0.72rem;
-      font-weight: 750;
+    .step-num {
+      font-size: 0.74rem;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.08em;
+      margin-bottom: 0.35rem;
+      display: block;
     }
-    .c-blue { color: var(--blue); }
-    .c-indigo { color: var(--indigo); }
-    .c-coral { color: var(--coral); }
-    .c-emerald { color: var(--emerald); }
-    .chain-title {
-      font-size: 0.96rem;
+    .s-blue { color: var(--blue); }
+    .s-coral { color: var(--coral); }
+    .s-emerald { color: var(--emerald); }
+    .s-amber { color: var(--amber); }
+    .step-title {
+      font-size: 0.98rem;
       font-weight: 700;
       color: var(--ink);
-      line-height: 1.3;
+      margin-bottom: 0.3rem;
+      display: block;
     }
-    .chain-desc {
-      font-size: 0.81rem;
+    .step-text {
+      font-size: 0.83rem;
       color: var(--ink-muted);
-      line-height: 1.48;
+      line-height: 1.5;
+      display: block;
     }
 
     /* Main */
     main {
       max-width: var(--max-w);
       margin: 0 auto;
-      padding: 3rem 1.5rem 4.25rem;
+      padding: 3.25rem 1.5rem 4.25rem;
     }
     section {
-      margin-bottom: 4.25rem;
+      margin-bottom: 4.5rem;
       scroll-margin-top: 76px;
     }
-    .section-head { margin-bottom: 1.4rem; }
     .section-kicker {
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 750;
       text-transform: uppercase;
       letter-spacing: 0.1em;
       color: var(--blue);
-      margin-bottom: 0.3rem;
+      margin-bottom: 0.35rem;
     }
     h2 {
-      margin: 0 0 0.5rem;
-      font-size: 1.65rem;
-      letter-spacing: -0.022em;
-      font-weight: 750;
+      margin: 0 0 0.65rem;
+      font-size: clamp(1.45rem, 2.6vw, 1.9rem);
+      letter-spacing: -0.025em;
+      font-weight: 800;
       color: var(--ink);
+      line-height: 1.22;
     }
     .section-lead {
-      margin: 0;
+      margin: 0 0 1.65rem;
       color: var(--ink-secondary);
-      font-size: 0.98rem;
-      max-width: 850px;
+      font-size: 1.02rem;
+      max-width: 780px;
     }
 
-    /* Cards & Grids */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.15rem;
-    }
-    .grid-3 {
+    /* Callout Story Box */
+    .callout-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 1rem;
-    }
-    .split-feature {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 1.5rem;
-      align-items: center;
-      margin-top: 1.2rem;
+      gap: 1.1rem;
     }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 1.35rem 1.45rem;
+      padding: 1.45rem 1.5rem;
       box-shadow: var(--shadow-sm);
     }
+    .card-emoji {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      margin-bottom: 0.85rem;
+      font-weight: 700;
+    }
+    .bg-blue { background: var(--blue-soft); color: var(--blue); }
+    .bg-coral { background: var(--coral-soft); color: var(--coral); }
+    .bg-emerald { background: var(--emerald-soft); color: var(--emerald); }
+    .bg-amber { background: var(--amber-soft); color: var(--amber); }
+
     .card h3 {
       margin: 0 0 0.45rem;
-      font-size: 1.04rem;
+      font-size: 1.06rem;
       font-weight: 700;
       color: var(--ink);
     }
     .card p {
       margin: 0;
-      font-size: 0.91rem;
+      font-size: 0.93rem;
       color: var(--ink-secondary);
     }
-    .pill {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 650;
-      padding: 0.2rem 0.6rem;
-      border-radius: 999px;
-      margin-bottom: 0.65rem;
-    }
-    .pill-blue { background: var(--blue-soft); color: var(--blue); }
-    .pill-indigo { background: var(--indigo-soft); color: var(--indigo); }
-    .pill-coral { background: var(--coral-soft); color: var(--coral); }
-    .pill-emerald { background: var(--emerald-soft); color: var(--emerald); }
-    .pill-amber { background: var(--amber-soft); color: var(--amber); }
 
-    .bullet-list {
-      margin: 0.75rem 0 0;
-      padding-left: 1.15rem;
-      color: var(--ink-secondary);
-      font-size: 0.91rem;
+    /* Feature Row */
+    .feature-row {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 1.75rem;
+      align-items: center;
+      margin-top: 1.25rem;
     }
-    .bullet-list li { margin-bottom: 0.4rem; }
-    .bullet-list strong { color: var(--ink); }
+    .feature-row.reverse {
+      grid-template-columns: 1.15fr 1fr;
+    }
+    .feature-copy h3 {
+      margin: 0 0 0.55rem;
+      font-size: 1.2rem;
+      font-weight: 750;
+      color: var(--ink);
+    }
+    .feature-copy p {
+      margin: 0 0 0.9rem;
+      font-size: 0.96rem;
+      color: var(--ink-secondary);
+    }
+    .feature-points {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .feature-points li {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.78rem 1rem;
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+    }
+    .feature-points strong { color: var(--ink); }
 
     /* Figures */
     .figure-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 1.15rem;
+      padding: 1.1rem;
       box-shadow: var(--shadow-md);
     }
     .figure-card img {
@@ -341,9 +353,9 @@
       margin-top: 0.85rem;
       padding-top: 0.75rem;
       border-top: 1px solid var(--border);
-      font-size: 0.86rem;
+      font-size: 0.87rem;
       color: var(--ink-secondary);
-      line-height: 1.52;
+      line-height: 1.55;
     }
     .figure-caption strong { color: var(--ink); }
     .zoom-hint {
@@ -353,8 +365,47 @@
       color: var(--ink-muted);
     }
 
-    /* Software Cards */
-    .sw-card {
+    /* Impact Banner */
+    .impact-box {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      border-radius: 20px;
+      padding: 2.25rem 2.25rem;
+      box-shadow: var(--shadow-md);
+    }
+    .impact-box .section-kicker { color: #93c5fd; }
+    .impact-box h2 { color: #ffffff; margin-bottom: 0.6rem; }
+    .impact-box .section-lead { color: #cbd5e1; margin-bottom: 1.65rem; }
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+    .impact-item {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-sm);
+      padding: 1.15rem 1.2rem;
+    }
+    .impact-item h3 {
+      margin: 0 0 0.4rem;
+      font-size: 0.98rem;
+      color: #ffffff;
+    }
+    .impact-item p {
+      margin: 0;
+      font-size: 0.87rem;
+      color: #cbd5e1;
+      line-height: 1.55;
+    }
+
+    /* Partners & Resources */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.15rem;
+    }
+    .resource-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -362,82 +413,56 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.75rem;
+      gap: 0.65rem;
       box-shadow: var(--shadow-sm);
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    .sw-card:hover { border-color: #93c5fd; box-shadow: var(--shadow-md); }
-    .sw-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
-    .sw-name { font-weight: 750; font-size: 1.02rem; color: var(--ink); }
-    .sw-tag {
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 0.18rem 0.55rem;
-      border-radius: 999px;
-      background: var(--surface-alt);
-      color: var(--ink-secondary);
-      border: 1px solid var(--border);
-    }
-    .sw-links { display: flex; flex-wrap: wrap; gap: 0.9rem; font-size: 0.84rem; font-weight: 600; }
+    .resource-card h3 { margin: 0; font-size: 1rem; font-weight: 700; }
+    .resource-card p { margin: 0; font-size: 0.88rem; color: var(--ink-secondary); }
+    .resource-links { display: flex; flex-wrap: wrap; gap: 1rem; font-size: 0.85rem; font-weight: 600; }
 
-    /* Publications */
-    .pub-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-    .pub-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 1rem 1.2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 1rem;
-    }
-    .pub-title {
-      font-weight: 650;
-      font-size: 0.94rem;
-      color: var(--ink);
-      margin-bottom: 0.2rem;
-    }
-    .pub-authors {
-      font-size: 0.83rem;
-      color: var(--ink-muted);
-      margin-bottom: 0.25rem;
-    }
-    .pub-venue {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--blue);
-    }
-    .pub-badge {
-      flex-shrink: 0;
-      font-size: 0.74rem;
-      font-weight: 650;
-      padding: 0.22rem 0.6rem;
-      border-radius: 999px;
-      background: var(--surface-alt);
-      color: var(--ink-secondary);
-      border: 1px solid var(--border);
-    }
-
-    /* Collaborations */
-    .collab-grid {
+    .partners-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 0.9rem;
     }
-    .collab-card {
+    .partner-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.1rem 1.15rem;
+    }
+    .partner-name { font-weight: 700; font-size: 0.93rem; color: var(--ink); margin-bottom: 0.25rem; }
+    .partner-desc { font-size: 0.82rem; color: var(--ink-muted); line-height: 1.48; }
+
+    /* Compact Technical Details Accordion */
+    details {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 1.15rem 1.2rem;
-      box-shadow: var(--shadow-sm);
+      padding: 1.1rem 1.35rem;
+      margin-top: 1.25rem;
     }
-    .collab-name { font-weight: 700; font-size: 0.94rem; color: var(--ink); margin-bottom: 0.25rem; }
-    .collab-role { font-size: 0.81rem; color: var(--ink-muted); line-height: 1.45; }
+    summary {
+      cursor: pointer;
+      font-weight: 650;
+      font-size: 0.94rem;
+      color: var(--ink);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: '+'; font-size: 1.2rem; color: var(--blue); font-weight: 700; }
+    details[open] summary::after { content: '−'; }
+    .pub-mini {
+      margin: 1rem 0 0;
+      padding-left: 1.15rem;
+      font-size: 0.87rem;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+    .pub-mini li { margin-bottom: 0.45rem; }
 
     /* Footer */
     footer {
@@ -445,7 +470,7 @@
       background: var(--surface);
       padding: 2rem 1.5rem;
       text-align: center;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       color: var(--ink-muted);
     }
     footer p { margin: 0.25rem 0; }
@@ -471,14 +496,14 @@
       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
     }
 
-    @media (max-width: 920px) {
-      .chain-grid, .collab-grid { grid-template-columns: repeat(2, 1fr); }
-      .grid-2, .grid-3, .split-feature { grid-template-columns: 1fr; }
+    @media (max-width: 900px) {
+      .story-strip, .partners-grid { grid-template-columns: repeat(2, 1fr); }
+      .callout-grid, .impact-grid, .feature-row, .feature-row.reverse, .grid-2 { grid-template-columns: 1fr; }
       .nav-links { display: none; }
+      .impact-box { padding: 1.65rem 1.35rem; }
     }
-    @media (max-width: 540px) {
-      .chain-grid, .collab-grid { grid-template-columns: 1fr; }
-      .pub-item { flex-direction: column; }
+    @media (max-width: 520px) {
+      .story-strip, .partners-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -491,13 +516,12 @@
         <span>Learning 3D Facial Morphology</span>
       </a>
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#representations">Representations</a>
-        <a href="#graphs">Sparse Graphs</a>
-        <a href="#generative">Generative AI</a>
-        <a href="#acquisition">3D Acquisition</a>
-        <a href="#software">Software</a>
-        <a href="#publications">Publications</a>
-        <a href="#team">Collaborations</a>
+        <a href="#why">Why It Matters</a>
+        <a href="#explainable">See What AI Sees</a>
+        <a href="#synthetic">Synthetic Faces</a>
+        <a href="#smartphone">Smartphone 3D</a>
+        <a href="#impact">Impact</a>
+        <a href="#resources">Open Tools</a>
       </nav>
     </div>
   </header>
@@ -505,413 +529,331 @@
   <section class="hero">
     <div class="hero-inner">
       <div class="badges">
-        <span class="badge badge-blue">PHuSe Lab · University of Milan</span>
-        <span class="badge badge-neutral">3D Computer Vision &amp; Geometric Deep Learning</span>
-        <span class="badge badge-neutral">Explainable Clinical Phenotyping</span>
+        <span class="badge badge-blue">University of Milan · PHuSe Lab</span>
+        <span class="badge badge-neutral">Explainable 3D AI</span>
+        <span class="badge badge-neutral">Healthcare &amp; Rare Diseases</span>
       </div>
 
-      <h1>Learning 3D Facial Morphology</h1>
-      <p class="hero-tagline">From Sparse to Dense Representations for Explainable Phenotyping</p>
+      <h1>Teaching AI to Read the 3D Shape of the Human Face</h1>
       <p class="hero-lead">
-        Human facial shape carries rich biometric, demographic, expressive, and clinical information, yet translating raw 3D
-        scans into trustworthy predictions remains challenging. Our research builds an end-to-end geometric and generative AI
-        pipeline — from portable and smartphone 3D acquisition to automatic landmarking, graph neural networks, and
-        explainable 3D mesh generative models — with clinical applications in rare genetic disorders such as Marfan syndrome.
+        A flat photo hides depth, proportions, and millimetre-scale details. Our project uses
+        <strong>3D geometry and explainable artificial intelligence</strong> to understand facial shape—helping clinicians
+        spot subtle signs of rare genetic conditions, <strong>show visually why the AI made a decision</strong>, and bring
+        3D scanning from specialized hospitals down to an everyday smartphone.
       </p>
 
       <div class="cta-row">
-        <a class="btn btn-blue" href="#generative">Explore the Pipeline</a>
-        <a class="btn btn-dark" href="https://github.com/gfacchi-dev" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
-          Open-Source Suite
-        </a>
-        <a class="btn btn-secondary" href="https://gfacchi-dev.github.io/MICCAI-MFS-MeshVAE/" target="_blank" rel="noopener">
-          MICCAI 2026 Focus Page &rarr;
-        </a>
-        <a class="btn btn-secondary" href="#publications">Publications</a>
+        <a class="btn btn-blue" href="#why">How It Works</a>
+        <a class="btn btn-secondary" href="#impact">Real-World Applications</a>
+        <a class="btn btn-secondary" href="#resources">Open-Source Tools &amp; Papers</a>
       </div>
 
-      <div class="chain-grid">
-        <a class="chain-step" href="#representations">
-          <span class="chain-num c-blue">Part I · Representations</span>
-          <span class="chain-title">3D Landmarks &amp; Dense Registration</span>
-          <span class="chain-desc">Pose-robust 3D landmark detectors (2S-SGCN, SE3-3DFL) and automatic 7,160-vertex surface correspondence (MVMP, AutoFaceMonker).</span>
+      <div class="story-strip">
+        <a class="story-step" href="#smartphone">
+          <span class="step-num s-emerald">1 · Capture</span>
+          <span class="step-title">Accessible 3D Scanning</span>
+          <span class="step-text">Turning everyday smartphone photos into accurate 3D facial surfaces—no dedicated lab required.</span>
         </a>
-        <a class="chain-step" href="#graphs">
-          <span class="chain-num c-indigo">Part II · Sparse Models</span>
-          <span class="chain-title">Geometric Graph Neural Networks</span>
-          <span class="chain-desc">Adaptive landmark graphs (Gender-GCNN, KA-GCN, GNN-MI) for demographic, expressive, and Marfan syndrome analysis.</span>
+        <a class="story-step" href="#why">
+          <span class="step-num s-blue">2 · Map</span>
+          <span class="step-title">A Common 3D Anatomy</span>
+          <span class="step-text">Automatically finding key facial landmarks and aligning every face to the same 3D reference map.</span>
         </a>
-        <a class="chain-step" href="#generative">
-          <span class="chain-num c-coral">Part III · Dense Generative AI</span>
-          <span class="chain-title">Explainable Mesh VAEs &amp; Synthetic Faces</span>
-          <span class="chain-desc">Conditional &amp; factorised mesh VAEs (cVAE, CMD-VAE) producing 3D counterfactual explanations and synthetic training data.</span>
+        <a class="story-step" href="#explainable">
+          <span class="step-num s-coral">3 · Explain</span>
+          <span class="step-title">Transparent Visual AI</span>
+          <span class="step-text">Instead of a black-box score, highlighting directly on the 3D face which regions matter most.</span>
         </a>
-        <a class="chain-step" href="#acquisition">
-          <span class="chain-num c-emerald">Part IV · 3D Acquisition</span>
-          <span class="chain-title">Portable &amp; Smartphone Scanning</span>
-          <span class="chain-desc">Bringing 3D morphometry beyond dedicated labs via handheld structured light and SynCap guided smartphone photogrammetry.</span>
+        <a class="story-step" href="#synthetic">
+          <span class="step-num s-amber">4 · Protect</span>
+          <span class="step-title">Privacy-Safe Synthetic Faces</span>
+          <span class="step-text">Generating realistic artificial 3D faces so hospitals can collaborate without sharing real patient identities.</span>
         </a>
       </div>
     </div>
   </section>
 
   <main>
-    <!-- PART I -->
-    <section id="representations">
-      <div class="section-head">
-        <div class="section-kicker">Part I · Constructing Sparse &amp; Dense Representations</div>
-        <h2>Automatic 3D Landmarking &amp; Dense Anatomical Correspondence</h2>
-        <p class="section-lead">
-          Raw 3D facial scans differ in pose, vertex count, and mesh topology. Before any learning model can compare subjects,
-          every face must be anchored to a shared anatomical reference — either sparsely through landmarks or densely across the
-          entire 3D surface.
-        </p>
-      </div>
+    <!-- WHY IT MATTERS -->
+    <section id="why">
+      <div class="section-kicker">The Challenge</div>
+      <h2>Why Does 3D Facial Shape Matter?</h2>
+      <p class="section-lead">
+        Many rare genetic conditions leave subtle clues in the proportions of the face—clues that can be hard to spot by
+        eye, especially when symptoms are mild. A key clinical example in our work is <strong>Marfan syndrome</strong>, a
+        rare connective-tissue disorder where early recognition helps prevent serious cardiovascular complications.
+      </p>
 
-      <div class="grid-3">
+      <div class="callout-grid">
         <div class="card">
-          <span class="pill pill-blue">CVIU 2025 · Direct Mesh Detection</span>
-          <h3>2S-SGCN</h3>
+          <div class="card-emoji bg-blue">3D</div>
+          <h3>Beyond Flat Photographs</h3>
           <p>
-            A two-stage spiral graph convolutional network that detects 68 anatomical landmarks directly on 3D facial surfaces
-            using coarse-to-fine geometric context and MSE-over-mesh coordinate recovery, robust across facial expressions and
-            acquisition sources.
+            Unlike 2D images—which change with lighting, camera angle, and perspective—a 3D facial scan captures true
+            millimetre-scale geometry, letting AI measure genuine shape differences across ages and expressions.
           </p>
         </div>
         <div class="card">
-          <span class="pill pill-indigo">SE(3)-Equivariant Detection</span>
-          <h3>SE3-3DFL</h3>
+          <div class="card-emoji bg-coral">?</div>
+          <h3>Trust Requires Explanations</h3>
           <p>
-            An <em>SE(3)</em>-equivariant steerable detector on 3D point clouds maintaining stable landmark localization across
-            arbitrary 3D rotations and translations without requiring canonical pose pre-alignment.
+            In healthcare, a yes/no prediction is never enough. Clinicians need to see <em>where</em> on the face an algorithm
+            is looking, and verify whether those patterns match real medical knowledge rather than background noise.
           </p>
         </div>
         <div class="card">
-          <span class="pill pill-emerald">Open-Source Pipeline · PyPI / MIT</span>
-          <h3>MVMP &amp; AutoFaceMonker</h3>
+          <div class="card-emoji bg-emerald">01</div>
+          <h3>Rare Data &amp; Sensitive Identities</h3>
           <p>
-            Headless CPU-ready multi-view detection of 478 MediaPipe landmarks on textured meshes (<strong>MVMP</strong>),
-            paired with automatic MeshMonk non-rigid template fitting (<strong>AutoFaceMonker</strong>) to map raw scans onto a
-            shared 7,160-vertex surface template.
+            Rare diseases involve small patient groups, and a 3D face is uniquely identifying biometric data. Making AI useful
+            in practice means building methods that work with limited data while safeguarding patient privacy.
           </p>
         </div>
       </div>
-    </section>
 
-    <!-- PART II -->
-    <section id="graphs">
-      <div class="section-head">
-        <div class="section-kicker">Part II · Phenotype-Based Prediction from Sparse Representations</div>
-        <h2>Geometric Graph Neural Networks on 3D Facial Landmarks</h2>
-        <p class="section-lead">
-          Representing the face as a graph of anatomical landmarks enriched with local surface curvature descriptors and
-          geodesic relations yields compact, interpretable models for demographic, expressive, and clinical prediction.
-        </p>
-      </div>
-
-      <div class="split-feature">
-        <div class="card">
-          <span class="pill pill-indigo">IEEE JBHI 2026 · Array 2025 · ACM SAC</span>
-          <h3>From Demographic &amp; Expressive Attributes to Rare-Disease Classification</h3>
+      <div class="feature-row" style="margin-top: 2rem;">
+        <div class="feature-copy">
+          <h3>From Raw 3D Scans to a Shared Map of the Face</h3>
           <p>
-            Across four benchmark corpora (FaceScape, Headspace, BP4D+, Florence) and clinical stereophotogrammetry cohorts
-            (LAFAS), our graph architectures investigate how local surface geometry and long-range anatomical relations support
-            interpretable prediction:
+            Raw 3D scans come from different cameras, angles, and resolutions. To make faces comparable, our automatic
+            software first locates key anatomical points (such as eye corners, nose tip, and jawline) regardless of head pose
+            or facial expression.
           </p>
-          <ul class="bullet-list">
-            <li><strong>Gender-GCNN &amp; KA-GCN:</strong> fixed <em>k</em>-NN and learned distance-modulated kernel adjacency graphs for sex, age, expression, and facial action-unit prediction.</li>
-            <li><strong>GNN-MI (Marfan syndrome):</strong> combines 3D landmark coordinates, surface normals, FPFH local curvature descriptors, and statistically pruned geodesic path histograms within a semantic point-transformer network, achieving <strong>0.961 ROC-AUC</strong> with landmark-level feature attribution.</li>
-            <li><strong>Point-set benchmark (PRL 2025):</strong> systematic evaluation comparing manual anthropometric landmarks, automatically detected landmarks, and geometric surface sampling.</li>
+          <p>
+            From there, we can analyze the face in two complementary ways: as a lightweight <strong>network of facial
+            landmarks and surface curves</strong> (right), or as a complete, smoothly aligned 3D surface covering the entire
+            face.
+          </p>
+          <ul class="feature-points">
+            <li><strong>Works automatically:</strong> replaces slow manual landmarking with fast, repeatable 3D detectors.</li>
+            <li><strong>Multi-purpose:</strong> supports age, sex, and expression analysis alongside clinical phenotyping.</li>
           </ul>
         </div>
-
         <div class="figure-card">
-          <img src="assets/sparse_graph.png" alt="Statistically pruned 3D geodesic facial landmark graph from GNN-MI" data-zoomable />
+          <img src="assets/sparse_graph.png" alt="A 3D facial surface overlaid with anatomical landmark points and curved connecting paths" data-zoomable />
           <div class="figure-caption">
-            <strong>Statistically pruned geodesic landmark graph (GNN-MI).</strong>
-            Selected anatomical landmarks and geodesic surface paths highlighting clinically informative facial regions in
-            Marfan syndrome (IEEE JBHI 2026).
-            <span class="zoom-hint">Click image to expand</span>
+            <strong>Mapping facial geometry as a 3D network.</strong>
+            Key facial landmarks connected by curved paths along the skin surface allow AI to spot subtle proportional
+            relationships across the midface, eyes, and jaw.
+            <span class="zoom-hint">Click image to enlarge</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- PART III -->
-    <section id="generative">
-      <div class="section-head">
-        <div class="section-kicker">Part III · Modelling Shape Variation with Dense Generative AI</div>
-        <h2>Explainable 3D Mesh VAEs, Counterfactuals &amp; Synthetic Faces</h2>
-        <p class="section-lead">
-          Dense surface correspondence makes the entire 3D face explicit inside deep generative models. Rather than stopping at
-          a scalar score, spiral-convolutional mesh VAEs decode latent operations directly back onto the facial surface —
-          enabling millimetre-scale visual explanations, morphology&ndash;residual factorisation, and privacy-conscious synthetic
-          3D face generation.
-        </p>
-      </div>
+    <!-- EXPLAINABLE AI -->
+    <section id="explainable">
+      <div class="section-kicker">Opening the Black Box</div>
+      <h2>Seeing What the AI Sees—Directly on the 3D Face</h2>
+      <p class="section-lead">
+        Rather than returning an unexplained probability, our generative 3D models answer a simple, intuitive question that
+        any doctor or non-expert can immediately understand:
+        <strong>&ldquo;What would need to change on this face for the AI to change its mind?&rdquo;</strong>
+      </p>
 
-      <div class="figure-card" style="margin-bottom: 1.25rem;">
-        <img src="assets/cVAE_pipeline.png" alt="Unified conditional mesh VAE architecture for screening, counterfactual explanation, and synthetic face generation" data-zoomable />
+      <div class="feature-row reverse">
+        <div class="figure-card">
+          <img src="assets/counterfactuals.png" alt="Color-coded 3D face heatmaps showing outward red and inward blue anatomical shifts driving AI decisions" data-zoomable />
+          <div class="figure-caption">
+            <strong>Visual &ldquo;what-if&rdquo; explanations on the 3D face.</strong>
+            Red areas highlight outward protrusion and blue areas highlight inward shift (in millimetres). For positive cases
+            (left column), the AI consistently focuses on clinically known traits—such as a slightly more prominent nasal
+            bridge, an elongated face, and deeper-set eyes—while borderline errors (right columns) show much weaker,
+            uncertain patterns.
+            <span class="zoom-hint">Click image to enlarge</span>
+          </div>
+        </div>
+        <div class="feature-copy">
+          <h3>Separating Normal Growth from Clinical Traits</h3>
+          <p>
+            Faces naturally vary enormously with age, sex, and individual identity. Our AI accounts for age and sex explicitly
+            so that it can separate everyday human diversity from subtle, condition-related facial traits.
+          </p>
+          <ul class="feature-points">
+            <li><strong>Visual transparency:</strong> every prediction can be translated into an intuitive red/blue heatmap directly on the 3D surface.</li>
+            <li><strong>Clinically grounded:</strong> the highlighted regions closely match craniofacial patterns documented in medical literature.</li>
+            <li><strong>Human in the loop:</strong> designed as a decision-support tool for specialists—never an automated diagnosis.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SYNTHETIC FACES -->
+    <section id="synthetic">
+      <div class="section-kicker">Generative AI for Privacy &amp; Collaboration</div>
+      <h2>Synthetic 3D Faces for Privacy-Conscious Research</h2>
+      <p class="section-lead">
+        Because 3D facial scans are personal biometric data, hospitals often cannot share them across borders or with
+        external research teams. Generative AI offers a promising alternative: learning the overall statistical shape patterns
+        of a cohort and generating <strong>brand-new synthetic 3D faces that belong to no real person</strong>.
+      </p>
+
+      <div class="feature-row">
+        <div class="feature-copy">
+          <h3>Can AI Learn from Artificial Faces Alone?</h3>
+          <p>
+            We tested our synthetic 3D faces with a strict reality check: we trained predictive models using
+            <strong>synthetic faces</strong> and evaluated them on <strong>real held-out patients</strong>.
+          </p>
+          <ul class="feature-points">
+            <li><strong>Faithful anatomy:</strong> synthetic faces closely reproduce the real group-level 3D facial patterns (right).</li>
+            <li><strong>Strong transfer:</strong> classifiers trained purely on synthetic embeddings retain nearly all the accuracy of models trained on real scans.</li>
+            <li><strong>Privacy by design:</strong> our publicly released screening tool ships only a one-way encoder—it can score a 3D face but cannot reconstruct or generate anyone's face back.</li>
+          </ul>
+        </div>
+        <div class="figure-card">
+          <img src="assets/synth_real_phenotype.png" alt="Comparison of 3D facial shape patterns learned from real faces versus synthetic AI-generated faces" data-zoomable />
+          <div class="figure-caption">
+            <strong>Real vs. synthetic 3D facial patterns.</strong>
+            The average facial shape difference computed from real clinical scans (top) matches the pattern recovered from
+            AI-generated synthetic faces (bottom) across frontal and profile views.
+            <span class="zoom-hint">Click image to enlarge</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SMARTPHONE 3D -->
+    <section id="smartphone">
+      <div class="section-kicker">Making 3D Scanning Accessible</div>
+      <h2>From Specialized Hospital Labs to Everyday Smartphones</h2>
+      <p class="section-lead">
+        Even the best AI has limited reach if it requires a multi-camera laboratory room. To make 3D facial analysis
+        accessible in ordinary clinics, we benchmark portable handheld scanners and developed <strong>SynCap</strong>—a
+        guided smartphone app that turns a short sequence of ordinary photos into a registered 3D face ready for AI analysis.
+      </p>
+
+      <div class="figure-card">
+        <img src="assets/syncap_maps.png" alt="3D face comparison showing millimetre accuracy of SynCap smartphone scanning against hospital 3D cameras and consumer apps" data-zoomable />
         <div class="figure-caption">
-          <strong>Unified Conditional Mesh VAE Framework (ShapeMI @ MICCAI 2026).</strong>
-          <em>cVAE-REP</em> (conditioned on age and sex) learns 64-D embeddings on 1,548 registered 3D faces for linear
-          classification (0.995 ROC-AUC / 0.956 PR-AUC) and closed-form counterfactual surface explanation; <em>cVAE-GEN</em>
-          (additionally conditioned on diagnosis) generates synthetic 3D facial meshes evaluated via train-on-synthetic,
-          test-on-real transfer.
-          <a href="https://gfacchi-dev.github.io/MICCAI-MFS-MeshVAE/" target="_blank" rel="noopener">See full MICCAI 2026 project page &rarr;</a>
-          <span class="zoom-hint">Click image to expand</span>
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <div class="figure-card">
-          <img src="assets/counterfactuals.png" alt="Decision-boundary 3D counterfactual displacement maps across true positive, true negative, false positive, and false negative groups" data-zoomable />
-          <div class="figure-caption">
-            <strong>3D Counterfactual Explanations.</strong>
-            Orthogonal projection onto the linear decision boundary decoded at fixed age and sex reveals the exact facial
-            changes (mm; red outward, blue inward) driving each prediction — highlighting nasal-dorsum protrusion, elongated
-            midface, and periorbital retrusion.
-            <span class="zoom-hint">Click image to expand</span>
-          </div>
-        </div>
-        <div class="figure-card">
-          <img src="assets/synth_real_phenotype.png" alt="Real versus synthetic 3D facial phenotype comparison" data-zoomable />
-          <div class="figure-caption">
-            <strong>Synthetic 3D Faces &amp; Factorised Modelling (cVAE-GEN &amp; CMD-VAE).</strong>
-            Generated faces closely reproduce real cohort morphology (top vs. bottom) and retain up to 98% of reference PR-AUC
-            when training a downstream classifier. Our companion factorised model (<strong>CMD-VAE</strong>) further splits
-            facial geometry into a control-manifold reference and an editable 8-D residual deviation.
-            <span class="zoom-hint">Click image to expand</span>
-          </div>
+          <strong>Benchmarking smartphone 3D scanning against hospital-grade systems (in collaboration with KU Leuven).</strong>
+          In a 46-participant study comparing five scanning systems (920 scans in total), our guided smartphone pipeline
+          <strong>SynCap</strong> agrees with hospital stereophotogrammetry (3dMD, VECTRA H2) and handheld scanners (iReal)
+          at roughly <strong>1 millimetre</strong>—far more accurate and scale-stable than off-the-shelf consumer smartphone
+          scanning apps (Qlone, far right).
+          <span class="zoom-hint">Click image to enlarge</span>
         </div>
       </div>
     </section>
 
-    <!-- PART IV -->
-    <section id="acquisition">
-      <div class="section-head">
-        <div class="section-kicker">Part IV · Accessible 3D Facial Acquisition</div>
-        <h2>Beyond Dedicated Laboratories: Handheld &amp; Smartphone 3D Scanning</h2>
+    <!-- REAL-WORLD IMPACT -->
+    <section id="impact">
+      <div class="impact-box">
+        <div class="section-kicker">Why It Matters Beyond Academia</div>
+        <h2>Applications for Healthcare, Industry &amp; Society</h2>
         <p class="section-lead">
-          Laboratory stereophotogrammetry sets the sub-millimetre gold standard, but its cost and footprint restrict clinical
-          adoption and rare-disease recruitment. We benchmark portable structured-light scanning (MIRACO Pro, <em>Scientific
-          Reports 2026</em>) and introduce <strong>SynCap</strong>, a guided smartphone photogrammetry pipeline connecting
-          everyday cameras directly to our dense 7,160-vertex analysis framework.
+          Combining low-cost 3D capture, transparent visual AI, and privacy-safe synthetic data unlocks practical value well
+          beyond a single rare disease.
         </p>
-      </div>
-
-      <div class="figure-card" style="margin-bottom: 1.15rem;">
-        <img src="assets/syncap_maps.png" alt="Vertex-wise mean surface distance between SynCap smartphone photogrammetry and 3dMD, VECTRA H2, iReal, and Qlone" data-zoomable />
-        <div class="figure-caption">
-          <strong>Five-System Multi-Device Benchmark (with KU Leuven, 46 participants &times; 5 systems &times; 4 repeats &times; 3 registrations = 2,760 registered meshes).</strong>
-          Mean vertex-wise surface distance from <strong>SynCap</strong> across two laboratory stereophotogrammetric systems
-          (3dMD, VECTRA H2), a handheld scanner (iReal), and a consumer smartphone app (Qlone). SynCap achieves 1.13&ndash;1.22&nbsp;mm
-          rigid RMS agreement (0.87&ndash;0.91&nbsp;mm scale-free, with &le;0.8% scale bias), clearly outperforming consumer
-          smartphone scanning (2.63&ndash;2.94&nbsp;mm rigid due to scale instability) and quantifying registration, repeat, and
-          scanner error components separately.
-          <span class="zoom-hint">Click image to expand</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- SOFTWARE SUITE -->
-    <section id="software">
-      <div class="section-head">
-        <div class="section-kicker">Open-Source Software &amp; Reproducibility</div>
-        <h2>Modular Tools Released Under the MIT License</h2>
-        <p class="section-lead">
-          Each stage of the pipeline is released as standalone, reusable Python tooling — enabling researchers and partners to
-          go from raw textured 3D facial scans to landmarks, registered templates, and privacy-conscious latent representations.
-        </p>
-      </div>
-
-      <div class="grid-2">
-        <div class="sw-card">
-          <div>
-            <div class="sw-head">
-              <span class="sw-name">MICCAI-MFS-MeshVAE</span>
-              <span class="sw-tag">Privacy-by-Design · MIT</span>
-            </div>
-            <p class="card-text" style="margin:0.55rem 0 0;font-size:0.89rem;color:var(--ink-secondary);">
-              Age- and sex-conditioned spiral-convolutional mesh encoder and linear Marfan classifier (CPU-ready via
-              <code style="font-family:'JetBrains Mono',monospace;">uv</code>; generative decoder withheld by design).
+        <div class="impact-grid">
+          <div class="impact-item">
+            <h3>Clinical Decision Support</h3>
+            <p>
+              Fast, non-invasive 3D phenotyping tools that help geneticists, orthodontists, and maxillofacial specialists
+              measure subtle anatomical changes objectively over time.
             </p>
           </div>
-          <div class="sw-links">
-            <a href="https://gfacchi-dev.github.io/MICCAI-MFS-MeshVAE/" target="_blank" rel="noopener">Project Page &rarr;</a>
+          <div class="impact-item">
+            <h3>Accessible Telemedicine &amp; Mobile 3D</h3>
+            <p>
+              Guided smartphone photogrammetry lowers hardware costs by orders of magnitude, enabling wider, more diverse
+              multicentre data collection in everyday clinics.
+            </p>
+          </div>
+          <div class="impact-item">
+            <h3>Trustworthy &amp; Privacy-Safe AI</h3>
+            <p>
+              Explainable 3D visualizations and synthetic data generation offer a blueprint for deploying biometric and
+              medical AI responsibly under strict European privacy standards.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPEN TOOLS & TECHNICAL DETAILS -->
+    <section id="resources">
+      <div class="section-kicker">For Researchers, Clinicians &amp; Developers</div>
+      <h2>Open-Source Tools &amp; Scientific Publications</h2>
+      <p class="section-lead">
+        All software tools developed in this project are freely available under the MIT License, alongside peer-reviewed
+        publications detailing the underlying methods and benchmarks.
+      </p>
+
+      <div class="grid-2">
+        <div class="resource-card">
+          <div>
+            <h3>MICCAI-MFS-MeshVAE (Deep-Dive Page &amp; Code)</h3>
+            <p>Dedicated technical showcase, results, and privacy-by-design pretrained encoder for Marfan 3D facial analysis (ShapeMI @ MICCAI 2026).</p>
+          </div>
+          <div class="resource-links">
+            <a href="https://gfacchi-dev.github.io/MICCAI-MFS-MeshVAE/" target="_blank" rel="noopener">Technical Project Page &rarr;</a>
             <a href="https://github.com/gfacchi-dev/MICCAI-MFS-MeshVAE" target="_blank" rel="noopener">GitHub &rarr;</a>
           </div>
         </div>
 
-        <div class="sw-card">
+        <div class="resource-card">
           <div>
-            <div class="sw-head">
-              <span class="sw-name">MVMP</span>
-              <span class="sw-tag">PyPI · 478 Landmarks · MIT</span>
-            </div>
-            <p style="margin:0.55rem 0 0;font-size:0.89rem;color:var(--ink-secondary);">
-              Multi-view headless detection and 3D back-projection of 478 MediaPipe anatomical landmarks on textured 3D meshes
-              without requiring a GPU.
-            </p>
+            <h3>MVMP &amp; AutoFaceMonker</h3>
+            <p>Open-source Python tools that automatically detect 478 3D facial landmarks and register raw scans onto a shared 3D face template on standard CPUs.</p>
           </div>
-          <div class="sw-links">
-            <a href="https://github.com/gfacchi-dev/mvmp" target="_blank" rel="noopener">GitHub &rarr;</a>
-          </div>
-        </div>
-
-        <div class="sw-card">
-          <div>
-            <div class="sw-head">
-              <span class="sw-name">AutoFaceMonker</span>
-              <span class="sw-tag">MeshMonk Wrapper · MIT</span>
-            </div>
-            <p style="margin:0.55rem 0 0;font-size:0.89rem;color:var(--ink-secondary);">
-              End-to-end command-line tool and library combining MVMP landmarking with Procrustes initialization and MeshMonk
-              non-rigid registration to the 7,160-vertex template.
-            </p>
-          </div>
-          <div class="sw-links">
-            <a href="https://github.com/gfacchi-dev/AutoFaceMonker" target="_blank" rel="noopener">GitHub &rarr;</a>
-          </div>
-        </div>
-
-        <div class="sw-card">
-          <div>
-            <div class="sw-head">
-              <span class="sw-name">CVIU-2S-SGCN</span>
-              <span class="sw-tag">3D Landmarking · MIT</span>
-            </div>
-            <p style="margin:0.55rem 0 0;font-size:0.89rem;color:var(--ink-secondary);">
-              Official training and evaluation implementation of the two-stage spiral graph convolutional network (2S-SGCN)
-              for 3D facial landmark localization.
-            </p>
-          </div>
-          <div class="sw-links">
-            <a href="https://github.com/gfacchi-dev/CVIU-2S-SGCN" target="_blank" rel="noopener">GitHub &rarr;</a>
+          <div class="resource-links">
+            <a href="https://github.com/gfacchi-dev/mvmp" target="_blank" rel="noopener">MVMP &rarr;</a>
+            <a href="https://github.com/gfacchi-dev/AutoFaceMonker" target="_blank" rel="noopener">AutoFaceMonker &rarr;</a>
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- PUBLICATIONS -->
-    <section id="publications">
-      <div class="section-head">
-        <div class="section-kicker">Scientific Output</div>
-        <h2>Selected Publications</h2>
-      </div>
-
-      <div class="pub-list">
-        <div class="pub-item">
-          <div>
-            <div class="pub-title">Learning the Marfan Face: A Conditional Mesh VAE for Explainable Screening and Synthetic Generation</div>
-            <div class="pub-authors">G. M. Facchi, R. Lanzarotti, G. Grossi, A. Pini, C. Dolci</div>
-            <div class="pub-venue">Workshop on Shape in Medical Imaging (ShapeMI) at MICCAI 2026 &middot; <a href="https://openreview.net/forum?id=GYOxXA0RzK" target="_blank" rel="noopener">OpenReview</a> &middot; <a href="https://gfacchi-dev.github.io/MICCAI-MFS-MeshVAE/" target="_blank" rel="noopener">Page</a></div>
-          </div>
-          <span class="pub-badge">MICCAI 2026</span>
-        </div>
-
-        <div class="pub-item">
-          <div>
-            <div class="pub-title">Marfan Syndrome Prediction via Graph Neural Networks on 3D Facial Cues</div>
-            <div class="pub-authors">G. M. Facchi, J. Taurino, A. Cappella, F. Agnelli, J. Burger, R. Solazzo, A. D'Amelio, N. Udugampolage, R. Lanzarotti, C. Sforza, G. Tartaglia, G. Grossi, A. Pini, C. Dolci</div>
-            <div class="pub-venue">IEEE Journal of Biomedical and Health Informatics (JBHI), 2026</div>
-          </div>
-          <span class="pub-badge">Journal · 2026</span>
-        </div>
-
-        <div class="pub-item">
-          <div>
-            <div class="pub-title">Accuracy and Repeatability of a Handheld Structured-Light 3D Facial Scanner Compared with Stereophotogrammetry</div>
-            <div class="pub-authors">R. Solazzo, A. Cappella, G. M. Facchi, et al.</div>
-            <div class="pub-venue">Scientific Reports, 2026</div>
-          </div>
-          <span class="pub-badge">Journal · 2026</span>
-        </div>
-
-        <div class="pub-item">
-          <div>
-            <div class="pub-title">2S-SGCN: A Two-Stage Spiral Graph Convolutional Network for 3D Facial Landmark Detection</div>
-            <div class="pub-authors">J. Burger, G. M. Facchi, A. D'Amelio, G. Grossi, R. Lanzarotti</div>
-            <div class="pub-venue">Computer Vision and Image Understanding (CVIU), 2025 &middot; <a href="https://github.com/gfacchi-dev/CVIU-2S-SGCN" target="_blank" rel="noopener">Code</a></div>
-          </div>
-          <span class="pub-badge">Journal · 2025</span>
-        </div>
-
-        <div class="pub-item">
-          <div>
-            <div class="pub-title">Graph-Based Representations of 3D Facial Geometry for Demographic Prediction</div>
-            <div class="pub-authors">G. M. Facchi, G. Grossi, A. D'Amelio, F. Agnelli, C. Sforza, C. Dolci, R. Lanzarotti</div>
-            <div class="pub-venue">Pattern Recognition Letters, 2025</div>
-          </div>
-          <span class="pub-badge">Journal · 2025</span>
-        </div>
-
-        <div class="pub-item">
-          <div>
-            <div class="pub-title">KA-GCN &amp; Gender-GCNN: Kernel-Adaptive and Spatial Graph Networks for 3D Facial Attribute &amp; Expression Analysis</div>
-            <div class="pub-authors">F. Agnelli, G. Blandano, G. M. Facchi, A. D'Amelio, G. Grossi, R. Lanzarotti</div>
-            <div class="pub-venue">Array (2025) &middot; ACM SAC (2024, 2025)</div>
-          </div>
-          <span class="pub-badge">2024&ndash;2025</span>
-        </div>
-
-        <div class="pub-item">
-          <div>
-            <div class="pub-title">No Pose, No Problem: SE(3)-Equivariant 3D Facial Landmark Detection</div>
-            <div class="pub-authors">G. Blandano, A. D'Amelio, G. M. Facchi, R. Lanzarotti</div>
-            <div class="pub-venue">Submitted (WACV)</div>
-          </div>
-          <span class="pub-badge">Submitted</span>
-        </div>
-      </div>
+      <details>
+        <summary>View peer-reviewed publications &amp; technical repositories (2024&ndash;2026)</summary>
+        <ul class="pub-mini">
+          <li><strong>MICCAI 2026 (ShapeMI Workshop):</strong> <em>Learning the Marfan Face: A Conditional Mesh VAE for Explainable Screening and Synthetic Generation</em> — G. M. Facchi, R. Lanzarotti, G. Grossi, A. Pini, C. Dolci (<a href="https://openreview.net/forum?id=GYOxXA0RzK" target="_blank" rel="noopener">OpenReview</a>).</li>
+          <li><strong>IEEE JBHI (2026):</strong> <em>Marfan Syndrome Prediction via Graph Neural Networks on 3D Facial Cues</em> — G. M. Facchi et al.</li>
+          <li><strong>Scientific Reports (2026):</strong> <em>Accuracy and Repeatability of a Handheld Structured-Light 3D Facial Scanner Compared with Stereophotogrammetry</em> — R. Solazzo, A. Cappella, G. M. Facchi et al.</li>
+          <li><strong>CVIU (2025):</strong> <em>2S-SGCN: A Two-Stage Spiral Graph Convolutional Network for 3D Facial Landmark Detection</em> — J. Burger, G. M. Facchi et al. (<a href="https://github.com/gfacchi-dev/CVIU-2S-SGCN" target="_blank" rel="noopener">Code</a>).</li>
+          <li><strong>Pattern Recognition Letters (2025):</strong> <em>Graph-Based Representations of 3D Facial Geometry for Demographic Prediction</em> — G. M. Facchi et al.</li>
+          <li><strong>Array (2025) &amp; ACM SAC (2024, 2025):</strong> <em>KA-GCN &amp; Gender-GCNN for 3D facial attribute and expression analysis</em> — F. Agnelli, G. Blandano, G. M. Facchi et al.</li>
+        </ul>
+      </details>
     </section>
 
     <!-- COLLABORATIONS -->
     <section id="team">
-      <div class="section-head">
-        <div class="section-kicker">Interdisciplinary Network</div>
-        <h2>Research Groups &amp; Clinical Collaborations</h2>
-        <p class="section-lead">
-          This research brings together computer vision, functional anatomy, clinical genetics, and imaging genetics across
-          four partner institutions.
-        </p>
-      </div>
-
-      <div class="collab-grid">
-        <div class="collab-card">
-          <div class="collab-name">PHuSe Lab · UniMi</div>
-          <div class="collab-role">Department of Computer Science, University of Milan — geometric deep learning, generative 3D modelling, and software.</div>
+      <div class="section-kicker">Who Is Behind This Research</div>
+      <h2>An Interdisciplinary Collaboration</h2>
+      <p class="section-lead">
+        Bringing AI to 3D facial anatomy requires computer scientists, anatomists, and hospital clinicians working side by side.
+      </p>
+      <div class="partners-grid">
+        <div class="partner-card">
+          <div class="partner-name">PHuSe Lab · UniMi</div>
+          <div class="partner-desc">Department of Computer Science, University of Milan — AI, 3D computer vision, and open-source software.</div>
         </div>
-        <div class="collab-card">
-          <div class="collab-name">LAFAS · UniMi</div>
-          <div class="collab-role">Laboratory of Functional Anatomy of the Stomatognathic System — 3D stereophotogrammetry, anthropometric annotation, and morphometrics.</div>
+        <div class="partner-card">
+          <div class="partner-name">LAFAS · UniMi</div>
+          <div class="partner-desc">Laboratory of Functional Anatomy — 3D facial scanning, clinical anatomy, and morphometric analysis.</div>
         </div>
-        <div class="collab-card">
-          <div class="collab-name">IRCCS Policlinico San Donato</div>
-          <div class="collab-role">Cardiovascular Genetic Center — clinical recruitment, genetic diagnosis, and phenotyping of Marfan syndrome cohorts.</div>
+        <div class="partner-card">
+          <div class="partner-name">IRCCS Policlinico San Donato</div>
+          <div class="partner-desc">Cardiovascular Genetic Center — clinical expertise and rare-disease patient evaluation.</div>
         </div>
-        <div class="collab-card">
-          <div class="collab-name">Imaging Genetics · KU Leuven</div>
-          <div class="collab-role">Multi-device 3D acquisition comparison (SynCap benchmark) and MeshMonk dense template registration methodology.</div>
+        <div class="partner-card">
+          <div class="partner-name">Imaging Genetics · KU Leuven</div>
+          <div class="partner-desc">International collaboration on 3D facial registration and multi-device smartphone scanning benchmarks.</div>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
+    <p><strong>Learning 3D Facial Morphology</strong> &middot; PHuSe Lab, Department of Computer Science, University of Milan</p>
     <p>
-      <strong>Learning 3D Facial Morphology</strong> &middot;
-      PHuSe Lab, Department of Computer Science, University of Milan
-    </p>
-    <p>
-      Lead researcher: <a href="https://orcid.org/0009-0005-4077-5155" target="_blank" rel="noopener">Giuseppe Maurizio Facchi</a>
-      (<a href="mailto:giuseppe.facchi@unimi.it">giuseppe.facchi@unimi.it</a>) &middot;
-      Supervisors: Prof. Raffaella Lanzarotti &amp; Prof. Giuliano Grossi
+      Contact: <a href="mailto:giuseppe.facchi@unimi.it">giuseppe.facchi@unimi.it</a> &middot;
+      Research team: <a href="https://orcid.org/0009-0005-4077-5155" target="_blank" rel="noopener">Giuseppe Maurizio Facchi</a>, Prof. Raffaella Lanzarotti, Prof. Giuliano Grossi &amp; collaborators
     </p>
   </footer>
 
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Expanded figure view">
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Expanded image">
     <img id="lightbox-img" src="" alt="" />
   </div>
 
